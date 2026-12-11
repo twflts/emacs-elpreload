@@ -1,0 +1,32 @@
+# Temporary evaluation logs & scratch outputs
+tmp/
+
+# Review reports, working notes, and local backups (not distributed)
+reports/
+.claude/
+
+# Task management file (not distributed)
+project.altodo
+
+# Byte-compiled and native-compiled Emacs Lisp artifacts
+*.elc
+*.eln
+
+# elpreload runtime artifacts (if generated inside repo)
+preload.elc.broken
+state.eld
+manifest.eld
+build.lock
+cache/
+
+# Emacs backup, auto-save, and lock files
+*~
+\#*\#
+.\#*
+
+# OS metadata
+.DS_Store
+Thumbs.db
+
+# Python bytecode from scripts/mutation-test.py
+__pycache__/

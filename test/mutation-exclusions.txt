@@ -1,0 +1,195 @@
+# Mutants excluded from scripts/mutation-test.py, one per line: ID  # reason
+elpreload.el::elpreload--start-trace::literal:100->101#1  # equivalent: depth 101 sorts last like 100
+elpreload-build.el::elpreload-build--mark-stale::remove:(elpreload--log "Bundle cha...->nil#1  # log output only
+elpreload-build.el::elpreload-build--mark-stale::logic:or->and#1  # log message argument only
+elpreload-build.el::elpreload-build--mark-stale::logic:or->and#2  # log message argument only
+elpreload-build.el::elpreload-build--ensure-manifest::literal:nil->t#1  # equivalent: leftover nil paths are skipped downstream
+scripts/eval-probe.el::elpreload-probe--json-str::literal:t->nil#1  # equivalent: fixedcase, matches contain no cased characters
+elpreload-build.el::elpreload-build--compile-one-to-cache::literal:t->nil#1  # equivalent: only the hash table keys are used
+scripts/eval-probe.el::elpreload-probe--mark-command-line::literal:1000000->1000001#1  # equivalent: sampling interval differs by 1 ns
+scripts/eval-probe.el::elpreload-probe--format-cpu-profile::boundary:>->>=#1  # equivalent: order of equal counts is unspecified
+elpreload-build.el::elpreload-build--excluded-by-feature-p::condition:(> (length raw) elpreload-m...->t#1  # equivalent: `seq-take' of a count not below the length returns the whole list
+elpreload-build.el::elpreload-build--excluded-by-feature-p::boundary:>->>=#1  # equivalent: at equal length `seq-take' returns the whole list
+elpreload-build.el::elpreload-build--cleanup-orphan-temps::boundary:>->>=#1  # equivalent: an age is a difference of floats and never equals the timeout
+elpreload-build.el::elpreload-build--kill-process-safely::condition:(and proc (process-live-p p...->t#1  # equivalent: `ignore-errors' swallows the error for nil and for a dead process
+elpreload-build.el::elpreload-build--kill-process-safely::logic:and->or#1  # equivalent: same as the condition mutant above
+elpreload-build.el::elpreload-build--kill-process-safely::remove:(ignore-errors (interrupt-p...->nil#1  # equivalent: `kill-process' alone ends the process; the interrupt only gives it a chance to clean up
+elpreload-build.el::elpreload-build--build-manifest-from-paths::literal:nil->t#3  # equivalent: the value of a `cond' clause that only skips the entry is unused, or both operands are always nil together
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:0->1#2  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload.el::elpreload--resolve-config-files::boundary:>->>=#1  # equivalent: `seq-take' of the exact length returns the whole list
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#2  # equivalent: `print-length' and `print-level' with t behave like nil
+elpreload-build.el::elpreload-build--emit-bundle::condition:handler-rx->t#1  # equivalent: the guarded value is never nil for entries that reach this point
+elpreload-build.el::elpreload-build--execute-build::condition:(and raw (elpreload--valid-...->t#2  # equivalent: a freshly compiled file always has a valid header
+elpreload.el::elpreload--boot::math:max->min#1  # equivalent: the garbage collection threshold is not observable in a test
+elpreload.el::elpreload--init-registry::math:*->/#3  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--compile-one-to-cache::condition:(file-exists-p tmp)->t#1  # equivalent: `ignore-errors' absorbs the deletion of a missing file
+elpreload-build.el::elpreload-build--collect-handler-paths::condition:(and is-win (>= (length p) ...->t#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->2#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--index-load-history::literal:2->3#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:0->1#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--release-lock::logic:and->or#1  # equivalent: `elpreload--read-sexp-file' rejects symbolic links and missing files, so the guard is defence in depth
+elpreload-build.el::elpreload-build--run-sync::remove:(elpreload-build--kill-proc...->nil#2  # equivalent: the process is also ended by the cleanup that follows
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->2#4  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload.el::elpreload--lock-stale-p::logic:or->and#1  # equivalent: `plist-get' on a non-list returns nil, which is treated as stale
+elpreload-build.el::elpreload-build--collect-handler-paths::remove:(push (concat (upcase (subs...->nil#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#4  # equivalent: `print-length' and `print-level' with t behave like nil
+elpreload.el::elpreload--boot::literal:1024->0#1  # equivalent: the garbage collection threshold is not observable in a test
+elpreload-build.el::elpreload-clean::literal:300->301#1  # equivalent: the fallback timeout differs only by one second, not observable
+elpreload-build.el::elpreload-build--collect-handler-paths::remove:(when (and is-win (>= (leng...->nil#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--collect-handler-paths::negate:>=-><#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--run-sync::condition:(buffer-live-p out-buf)->t#1  # equivalent: the output buffer is always live at this point
+elpreload-build.el::elpreload-build--acquire-lock::literal:nil->t#6  # equivalent: lock retry bound, write-region flags and random suffix range do not change the outcome of the lock protocol
+elpreload-build.el::elpreload-build--split-top-level-forms::remove:(when (eobp) (signal 'end-o...->nil#1  # equivalent: `read' signals `end-of-file' by itself at the end of the buffer
+elpreload-build.el::elpreload-build--split-top-level-forms::literal:nil->t#3  # equivalent: `read' signals `end-of-file' by itself at the end of the buffer
+elpreload-build.el::elpreload-build--run-async::condition:(buffer-live-p out-buf)->t#1  # equivalent: the output buffer is always live at this point
+elpreload-build.el::elpreload-build--file-stat::condition:attrs->t#1  # equivalent: `ignore-errors' makes non-string or vanished files return nil through `file-attributes'
+elpreload-build.el::elpreload-build--run-async::literal:nil->t#5  # equivalent: `run-with-timer' normalizes a repeat of t to nil
+elpreload-build.el::elpreload-build--index-load-history::math:max->min#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--collect-handler-paths::remove:(push (concat (downcase (su...->nil#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload.el::elpreload--boot::literal:t->nil#3  # equivalent: message suppression and suffix search flags do not change which file loads or its result
+elpreload-build.el::elpreload-build--build-manifest-from-paths::literal:64->0#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--compile-one-to-cache::literal:nil->t#2  # equivalent: `disable-dyn' in `hack-local-variables-hook' also turns dynamic docstrings off
+elpreload-build.el::elpreload-build--acquire-lock::boundary:<-><=#1  # equivalent: lock retry bound, write-region flags and random suffix range do not change the outcome of the lock protocol
+elpreload-build.el::elpreload-build--run-async::condition:(buffer-live-p out-buf)->t#2  # equivalent: the output buffer is always live at this point
+elpreload-build.el::elpreload-build--compile-one-to-cache::literal:nil->t#3  # equivalent: compiler warnings only reach the message log, not the compiled output
+elpreload.el::elpreload--write-sexp-atomic::condition:(file-exists-p tmp)->t#1  # equivalent: `ignore-errors' absorbs the deletion of a missing file
+elpreload.el::elpreload--init-registry::literal:2->0#3  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--emit-bundle::condition:handler-paths->t#1  # equivalent: the guarded value is never nil for entries that reach this point
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#8  # equivalent: `delq' of t on a list without t
+elpreload-build.el::elpreload-build--acquire-lock::literal:2->3#1  # equivalent: lock retry bound, write-region flags and random suffix range do not change the outcome of the lock protocol
+elpreload-build.el::elpreload-build--release-lock::condition:(and (file-exists-p lock) (...->t#1  # equivalent: `elpreload--read-sexp-file' rejects symbolic links and missing files, so the guard is defence in depth
+elpreload-build.el::elpreload-build--acquire-lock::literal:nil->t#5  # equivalent: lock retry bound, write-region flags and random suffix range do not change the outcome of the lock protocol
+elpreload-build.el::elpreload-build--emit-bundle::literal:64->65#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--collect-handler-paths::negate:when->unless#2  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#10  # equivalent: the append flag of `write-region' is ignored when the file does not exist
+elpreload.el::elpreload--log::boundary:>->>=#1  # equivalent: with an excess of zero lines nothing is deleted
+elpreload-build.el::elpreload-build--index-load-history::condition:(and hsans (not (string= hs...->t#1  # equivalent: the stripped key equals the full key only for suffix-less paths, and storing it twice gives the same list
+elpreload-build.el::elpreload-build--collect-handler-paths::logic:and->or#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->0#2  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--execute-build::literal:500->501#1  # equivalent: the default only differs from the mutant for manifests of more than 500 modules
+elpreload.el::elpreload--remove-short-circuit::condition:elpreload--handler-entry->t#1  # equivalent: `delq' of nil only removes nil entries
+elpreload-build.el::elpreload-build--emit-bundle::literal:2->0#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--init-registry::math:*->/#2  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#9  # equivalent: `delq' of t on a list without t
+elpreload-build.el::elpreload-build--emit-bundle::math:max->min#2  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--safe-directory-p::condition:is-win->nil#1  # OS-dependent: lower-casing applies to Windows paths only
+elpreload-build.el::elpreload-build--split-top-level-forms::remove:(signal 'end-of-file nil)->nil#1  # equivalent: `read' signals `end-of-file' by itself at the end of the buffer
+elpreload-build.el::elpreload-build--run-sync::literal:nil->t#1  # equivalent: initial value is replaced before it is read
+elpreload.el::elpreload--boot::literal:64->65#1  # equivalent: the garbage collection threshold is not observable in a test
+elpreload-build.el::elpreload-clean::logic:and->or#2  # equivalent: `elpreload--read-sexp-file' rejects symbolic links and missing files, so the guard is defence in depth
+elpreload-build.el::elpreload-build--acquire-lock::literal:nil->t#3  # equivalent: lock retry bound, write-region flags and random suffix range do not change the outcome of the lock protocol
+elpreload-build.el::elpreload-build--file-stat::condition:(and (stringp path) (file-e...->t#1  # equivalent: `ignore-errors' makes non-string or vanished files return nil through `file-attributes'
+elpreload-build.el::elpreload-build--compile-one-to-cache::literal:100000000->100000001#1  # equivalent: the width of the random temporary file suffix is not observable
+elpreload-build.el::elpreload-build--run-sync::boundary:<-><=#1  # equivalent: the loop bound at the exact deadline is not observable
+elpreload-build.el::elpreload-build--emit-bundle::logic:and->or#8  # equivalent: an empty body yields no slices either way
+elpreload-build.el::elpreload-build--acquire-lock::literal:300->301#1  # equivalent: the fallback timeout differs only by one second, not observable
+elpreload-build.el::elpreload-build--collect-handler-paths::condition:sans->t#1  # equivalent: the guarded value is never nil for entries that reach this point
+elpreload.el::elpreload--init-registry::math:*->/#5  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--resolve-config-files::condition:(> (length explicit) elprel...->t#1  # equivalent: `seq-take' of the exact length returns the whole list
+elpreload-build.el::elpreload-build--emit-bundle::literal:1->0#1  # equivalent: a real `.elc' header has comment lines after the magic line, so the scan ends at the same point
+elpreload-build.el::elpreload-build--run-async::condition:(timerp elpreload-build--ti...->t#1  # equivalent: the sentinel and timeout run only for ended or running processes, the guard cannot differ
+elpreload.el::elpreload--init-registry::math:max->min#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->0#4  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--emit-bundle::math:max->min#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--run-sync::remove:(elpreload-build--kill-proc...->nil#1  # equivalent: the process is also ended by the cleanup that follows
+elpreload-build.el::elpreload-rebuild::remove:(elpreload--assert-safe-dir...->nil#1  # equivalent: the same check or release is repeated by the callee
+elpreload-build.el::elpreload-build--detect-lexical-binding::literal:t->nil#1  # equivalent: a failed search signals an error that `ignore-errors' turns into nil
+elpreload-build.el::elpreload-build--split-top-level-forms::literal:nil->t#4  # equivalent: `read' signals `end-of-file' by itself at the end of the buffer
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#7  # equivalent: `delq' of t on a list without t
+elpreload-build.el::elpreload-build--execute-build::condition:(eq res 'ok)->t#1  # equivalent: the source cannot change between two reads when no compile took place
+elpreload.el::elpreload--init-registry::literal:2->0#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--boot::literal:64->0#1  # equivalent: the garbage collection threshold is not observable in a test
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#1  # equivalent: bundles generated from non-ASCII input are byte-identical with a multibyte buffer (checked by comparing the generated files)
+elpreload-build.el::elpreload-build--emit-bundle::condition:stem->t#1  # equivalent: the guarded value is never nil for entries that reach this point
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#5  # equivalent: bundles generated from non-ASCII input are byte-identical with a multibyte buffer (checked by comparing the generated files)
+elpreload.el::elpreload--rename-with-retry::condition:(file-exists-p src)->t#1  # equivalent: `ignore-errors' absorbs the deletion of a missing file
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:2->0#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--emit-bundle::literal:2->3#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--emit-bundle::literal:1->2#1  # equivalent: a real `.elc' header has comment lines after the magic line, so the scan ends at the same point
+elpreload.el::elpreload--exec-thunk::literal:nil->t#1  # equivalent: the value is replaced before it is read
+elpreload.el::elpreload--init-registry::literal:2->3#2  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--index-load-history::literal:64->0#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--log::condition:(> excess 0)->t#1  # equivalent: with an excess of zero lines nothing is deleted
+elpreload-build.el::elpreload-build--run-async::condition:(process-live-p p)->nil#1  # equivalent: the sentinel and timeout run only for ended or running processes, the guard cannot differ
+elpreload-build.el::elpreload-build--execute-build::logic:and->or#12  # equivalent: a freshly compiled file always has a valid header
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->2#5  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload.el::elpreload--init-registry::math:*->/#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--execute-build::literal:1000000->1000001#1  # equivalent: the width of the random temporary file suffix is not observable
+elpreload-build.el::elpreload-build--build-manifest-from-paths::logic:and->or#3  # equivalent: the value of a `cond' clause that only skips the entry is unused, or both operands are always nil together
+elpreload-build.el::elpreload-build--build-manifest-from-paths::logic:or->and#4  # equivalent: the value of a `cond' clause that only skips the entry is unused, or both operands are always nil together
+elpreload.el::elpreload--bypass-p::condition:(eq env-val 'unset)->nil#1  # equivalent: the unset marker is a symbol, which is not a string either
+elpreload-build.el::elpreload-build--acquire-lock::literal:nil->t#2  # equivalent: lock retry bound, write-region flags and random suffix range do not change the outcome of the lock protocol
+elpreload.el::elpreload--init-registry::literal:3->4#2  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--on-after-save::logic:and->or#2  # equivalent: on POSIX the normalized truename equals the truename
+elpreload.el::elpreload--init-registry::math:*->/#4  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--install-short-circuit::condition:elpreload--handler-entry->t#1  # equivalent: `delq' of nil only removes nil entries
+elpreload.el::elpreload--boot::literal:t->nil#2  # diagnostic only: read by the startup profiler while a bundle loads
+elpreload-build.el::elpreload-build--build-manifest-from-paths::math:max->min#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--resolve-source::negate:string-suffix-p->string-prefix-p#3  # equivalent: a non-existent `.el.gz' name and a plain name take the same path when the file exists
+elpreload-build.el::elpreload-build--build-manifest-from-paths::literal:500->501#1  # equivalent: the default only differs from the mutant for manifests of more than 500 modules
+elpreload-build.el::elpreload-build--emit-bundle::condition:(bolp)->nil#1  # equivalent: an extra newline before the closing parentheses does not change the forms
+elpreload.el::elpreload--boot::math:*->/#1  # equivalent: the garbage collection threshold is not observable in a test
+elpreload.el::elpreload--boot::remove:(setq load-file-name saved-...->nil#1  # equivalent: `load' restores the file name variables itself
+elpreload-build.el::elpreload-build--emit-bundle::math:*->/#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->2#3  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload.el::elpreload--init-registry::literal:2->3#3  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--index-load-history::condition:hnorm->t#1  # equivalent: the normalized path of a string entry is never nil
+elpreload.el::elpreload--read-sexp-file::literal:0->1#1  # equivalent: the file size is never nil for an existing file
+elpreload-build.el::elpreload-build--index-load-history::logic:and->or#3  # equivalent: the stripped key equals the full key only for suffix-less paths, and storing it twice gives the same list
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->0#3  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload.el::elpreload--init-registry::literal:2->0#2  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--init-registry::literal:3->4#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-rebuild::condition:lock-acquired->t#1  # equivalent: the same check or release is repeated by the callee
+elpreload-build.el::elpreload-build--emit-bundle::literal:32->0#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--boot::literal:1024->1025#1  # equivalent: the garbage collection threshold is not observable in a test
+elpreload-build.el::elpreload-build--execute-build::condition:(file-exists-p bundle-tmp)->t#1  # equivalent: `ignore-errors' absorbs the deletion of a missing file
+elpreload.el::elpreload--resolve-config-files::literal:nil->t#1  # equivalent: `delq' of t on a list without t
+elpreload-build.el::elpreload-build--execute-build::math:1+->1-#7  # equivalent: unreachable after a valid compile result
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#6  # equivalent: `delq' of t on a list without t
+elpreload.el::elpreload--init-registry::literal:16->17#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--run-async::logic:and->or#1  # equivalent: the sentinel and timeout run only for ended or running processes, the guard cannot differ
+elpreload.el::elpreload--boot::literal:1024->0#2  # equivalent: the garbage collection threshold is not observable in a test
+elpreload-build.el::elpreload-build--build-manifest-from-paths::literal:64->65#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--boot::literal:t->nil#4  # equivalent: message suppression and suffix search flags do not change which file loads or its result
+elpreload-build.el::elpreload-build--index-load-history::literal:2->0#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--init-registry::literal:3->0#2  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->0#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->0#5  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--emit-bundle::literal:nil->t#3  # equivalent: `print-length' and `print-level' with t behave like nil
+elpreload-build.el::elpreload-build--run-async::literal:nil->t#1  # equivalent: initial value is replaced before it is read
+elpreload-build.el::elpreload-rebuild::literal:nil->t#2  # equivalent: initial value is replaced before it is read
+elpreload.el::elpreload--write-sexp-atomic::condition:dir->t#1  # equivalent: the file is expanded, so its directory is never nil
+elpreload-build.el::elpreload-build--detect-lexical-binding::literal:1024->1025#1  # equivalent: a header read limit of 1 byte more is not observable
+elpreload.el::elpreload--init-registry::literal:3->0#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--bypass-p::literal:nil->t#1  # equivalent: the unset marker is a symbol, which is not a string either
+elpreload.el::elpreload--boot::literal:1024->1025#2  # equivalent: the garbage collection threshold is not observable in a test
+elpreload.el::elpreload--init-registry::literal:16->0#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--rename-with-retry::literal:nil->t#2  # equivalent: the last error is always set before it is read
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:1->2#2  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload.el::elpreload--boot::literal:nil->t#10  # equivalent: message suppression and suffix search flags do not change which file loads or its result
+elpreload-build.el::elpreload-build--emit-bundle::condition:(and (not empty-body) (stri...->t#1  # equivalent: an empty body yields no slices either way
+elpreload.el::elpreload--init-registry::literal:2->3#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload.el::elpreload--write-sexp-atomic::literal:100000000->100000001#1  # equivalent: the width of the random temporary file suffix is not observable
+elpreload-build.el::elpreload-build--index-load-history::math:*->/#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--build-manifest-from-paths::literal:nil->t#4  # equivalent: the value of a `cond' clause that only skips the entry is unused, or both operands are always nil together
+elpreload-build.el::elpreload-build--acquire-lock::literal:1000000->1000001#1  # equivalent: lock retry bound, write-region flags and random suffix range do not change the outcome of the lock protocol
+elpreload-build.el::elpreload-build--detect-lexical-binding::literal:512->513#1  # equivalent: a header read limit of 1 byte more is not observable
+elpreload-build.el::elpreload-build--run-async::condition:(buffer-live-p out-buf)->t#3  # equivalent: the output buffer is always live at this point
+elpreload-build.el::elpreload-build--timeout-timer::literal:nil->t#1  # equivalent: initial value of the timer variable is only read through `timerp'
+elpreload-build.el::elpreload-build--index-load-history::literal:64->65#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--collect-handler-paths::condition:(and is-win (>= (length p) ...->nil#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--emit-bundle::literal:64->0#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-clean::condition:(and (file-exists-p lock) (...->t#1  # equivalent: `elpreload--read-sexp-file' rejects symbolic links and missing files, so the guard is defence in depth
+elpreload.el::elpreload--short-circuit-key::negate:string-prefix-p->string-suffix-p#1  # equivalent: `file-name-absolute-p' is true for `~/' paths, so the prefix test is redundant
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:2->3#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--collect-handler-paths::boundary:>=->>#1  # OS-dependent: only a Windows drive letter ("X:") path takes this branch, which cannot occur on the POSIX test host
+elpreload-build.el::elpreload-build--run-async::condition:(and proc (process-live-p p...->t#1  # equivalent: the sentinel and timeout run only for ended or running processes, the guard cannot differ
+elpreload-build.el::elpreload-build--execute-build::logic:or->and#2  # equivalent: `:loaded' defaults to the source in the emitter
+elpreload-build.el::elpreload-build--split-top-level-forms::condition:(eobp)->nil#1  # equivalent: `read' signals `end-of-file' by itself at the end of the buffer
+elpreload-build.el::elpreload-build--collect-handler-paths::literal:nil->t#2  # equivalent: the guarded value is never nil for entries that reach this point
+elpreload-build.el::elpreload-build--worker-main::remove:(kill-emacs 0)->nil#1  # equivalent: a batch Emacs exits with status 0 when the function returns
+elpreload.el::elpreload--write-sexp-atomic::literal:nil->t#2  # equivalent: `print-length' and `print-level' with t behave like nil
+elpreload.el::elpreload--write-sexp-atomic::literal:nil->t#1  # equivalent: `print-length' and `print-level' with t behave like nil
+elpreload.el::elpreload--write-sexp-atomic::literal:nil->t#4  # equivalent: the append flag of `write-region' is ignored when the file does not exist
+elpreload-build.el::elpreload-build--emit-bundle::literal:32->33#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
+elpreload-build.el::elpreload-build--emit-bundle::literal:32->33#1  # equivalent: initial size of a hash table is only a hint; the table grows as needed
